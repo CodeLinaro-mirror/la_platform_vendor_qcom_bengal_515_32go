@@ -5,21 +5,11 @@
 
 BOARD_SYSTEMSDK_VERSIONS := $(SHIPPING_API_LEVEL)
 
-TARGET_BOARD_PLATFORM := bengal
-TARGET_BOARD_SUFFIX := _515
-TARGET_BOOTLOADER_BOARD_NAME := bengal
-
-TARGET_ARCH := arm64
+TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv8-a
-TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_ABI2 :=
-TARGET_CPU_VARIANT := generic
-
-TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv7-a-neon
-TARGET_2ND_CPU_ABI := armeabi-v7a
-TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := cortex-a9
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_VARIANT := cortex-a73
 
 #Generate DTBO image
 BOARD_KERNEL_SEPARATED_DTBO := false
@@ -34,7 +24,7 @@ TARGET_SIGNONLY_BOOTLOADER := true
 
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_PRESIL_BUILD := true
--include $(QCPATH)/common/bengal/BoardConfigVendor.mk
+-include $(QCPATH)/common/bengal_32go/BoardConfigVendor.mk
 
 USE_OPENGL_RENDERER := true
 
@@ -80,10 +70,10 @@ ifeq ($(ENABLE_AB), true)
        BOARD_SUPER_PARTITION_SIZE := 12884901888
    endif
 
-   TARGET_RECOVERY_FSTAB := device/qcom/bengal_515/recovery_AB_dynamic_partition.fstab
+   TARGET_RECOVERY_FSTAB := device/qcom/bengal_515_32go/recovery_AB_dynamic_partition.fstab
 else
    BOARD_SUPER_PARTITION_SIZE := 6442450944
-   TARGET_RECOVERY_FSTAB := device/qcom/bengal_515/recovery_non-AB_dynamic_partition.fstab
+   TARGET_RECOVERY_FSTAB := device/qcom/bengal_515_32go/recovery_non-AB_dynamic_partition.fstab
 endif
 ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
    # Enable DTBO for recovery image
@@ -215,9 +205,6 @@ endif
 #Add non-hlos files to ota packages
 ADD_RADIO_FILES := true
 
-#Enable 64 bit compilation for DRM plugins
-TARGET_ENABLE_MEDIADRM_64 := true
-
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
@@ -256,10 +243,10 @@ ifeq ($(TARGET_USES_QMAA), true)
 ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
 include device/qcom/wlan/default/BoardConfigWlan.mk
 else
-include device/qcom/wlan/bengal/BoardConfigWlan.mk
+include device/qcom/wlan/bengal_32go/BoardConfigWlan.mk
 endif
 else
-include device/qcom/wlan/bengal/BoardConfigWlan.mk
+include device/qcom/wlan/bengal_32go/BoardConfigWlan.mk
 endif
 endif
 
