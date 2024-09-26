@@ -432,10 +432,10 @@ ifeq ($(TARGET_USES_QMAA), true)
 ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
 include device/qcom/wlan/default/wlan.mk
 else
-include device/qcom/wlan/bengal/wlan.mk
+include device/qcom/wlan/bengal_32go/wlan.mk
 endif
 else
-include device/qcom/wlan/bengal/wlan.mk
+include device/qcom/wlan/bengal_32go/wlan.mk
 endif
 
 #----------------------------------------------------------------------
