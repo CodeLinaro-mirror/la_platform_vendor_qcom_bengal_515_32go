@@ -501,16 +501,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE
             <instance>default</instance>
         </interface>
     </hal>
-    <!-- CapabilityConfigStore HAL Service  -->
-    <hal format="hidl">
-        <name>vendor.qti.hardware.capabilityconfigstore</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>ICapabilityConfigStore</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
     <!-- fm -->
     <hal format="hidl">
         <name>vendor.qti.hardware.fm</name>
@@ -565,16 +555,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE
            <instance>qccvndhal</instance>
        </interface>
     </hal>
-    <!-- QSPM-HAL service -->
-    <hal format="hidl">
-        <name>vendor.qti.qspmhal</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>IQspmhal</name>
-            <instance>default</instance>
-        </interface>
-     </hal>
     <!-- MwqemAdapter HAL service -->
     <hal format="hidl">
         <name>vendor.qti.hardware.mwqemadapter</name>
